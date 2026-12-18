@@ -5,6 +5,7 @@ import '../models.dart';
 import '../utils.dart';
 import '../widgets/payment_split.dart';
 import '../widgets/receipt_review_dialog.dart';
+import '../widgets/vin_history_view.dart';
 import 'car_form.dart';
 
 
@@ -200,6 +201,18 @@ class _CarDetailScreenState extends State<CarDetailScreen> {
             if (car.salePrice != null) _InfoRow('Sale Price', fmtMoney(car.salePrice!), bold: true),
             if (car.profit != null) _InfoRow('Profit / Loss', fmtMoney(car.profit!), bold: true, valueColor: profitColor(car.profit)),
           ])),
+          const SizedBox(height: 16),
+          if (car.vin.trim().isNotEmpty)
+            _SectionCard(
+              title: 'Vehicle History',
+              child: VinHistoryView(key: ValueKey(car.vin), vin: car.vin.trim()),
+            )
+          else
+            _SectionCard(
+              title: 'Vehicle History',
+              child: const Text('Add a VIN to this car to see its history (recalls, complaints, specs).',
+                  style: TextStyle(color: Colors.grey)),
+            ),
           const SizedBox(height: 16),
           _MarketAnalysisCard(
             car: car,

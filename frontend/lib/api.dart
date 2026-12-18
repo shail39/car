@@ -62,6 +62,15 @@ class Api {
     await http.delete(Uri.parse('$_base/partners/$id'));
   }
 
+  static Future<VinHistory> getVinHistory(String vin, {bool refresh = false}) async {
+    final q = refresh ? '?refresh=1' : '';
+    final r = await http.get(Uri.parse('$_base/vin/$vin/history$q'));
+    if (r.statusCode != 200) {
+      throw Exception(r.body.isNotEmpty ? r.body : 'lookup failed (${r.statusCode})');
+    }
+    return VinHistory.fromJson(jsonDecode(r.body));
+  }
+
   static Future<List<OtherExpense>> getOtherExpenses() async {
     final r = await http.get(Uri.parse('$_base/other-expenses'));
     final list = jsonDecode(r.body) as List? ?? [];

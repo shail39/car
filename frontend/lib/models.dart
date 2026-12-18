@@ -482,3 +482,114 @@ class Insights {
         carInsights: (j['car_insights'] as List? ?? []).map((e) => CarInsight.fromJson(e)).toList(),
       );
 }
+
+// ── Vehicle history (CarFax-style) ──
+
+class VinHistory {
+  final String vin;
+  final String fetchedAt;
+  final VinDecode decode;
+  final List<VinRecall> recalls;
+  final List<VinComplaint> complaints;
+  final int recallsTotal;
+  final int complaintsTotal;
+  final String modelLevelNote;
+  final VinAuction? auction;
+  final List<String> sources;
+  final Map<String, String> providers;
+
+  VinHistory({
+    required this.vin,
+    this.fetchedAt = '',
+    required this.decode,
+    this.recalls = const [],
+    this.complaints = const [],
+    this.recallsTotal = 0,
+    this.complaintsTotal = 0,
+    this.modelLevelNote = '',
+    this.auction,
+    this.sources = const [],
+    this.providers = const {},
+  });
+
+  factory VinHistory.fromJson(Map<String, dynamic> j) => VinHistory(
+        vin: j['vin'] ?? '',
+        fetchedAt: j['fetched_at'] ?? '',
+        decode: VinDecode.fromJson(j['decode'] ?? {}),
+        recalls: (j['recalls'] as List? ?? []).map((e) => VinRecall.fromJson(e)).toList(),
+        complaints: (j['complaints'] as List? ?? []).map((e) => VinComplaint.fromJson(e)).toList(),
+        recallsTotal: j['recalls_total'] ?? 0,
+        complaintsTotal: j['complaints_total'] ?? 0,
+        modelLevelNote: j['model_level_note'] ?? '',
+        auction: j['auction'] != null ? VinAuction.fromJson(j['auction']) : null,
+        sources: (j['sources'] as List? ?? []).map((e) => e.toString()).toList(),
+        providers: (j['providers'] as Map?)?.map((k, v) => MapEntry(k.toString(), v.toString())) ?? {},
+      );
+}
+
+class VinDecode {
+  final String modelYear, make, model, trim, bodyClass, vehicleType, engine,
+      cylinders, displacementL, fuelType, driveType, transmission, doors,
+      manufacturer, plantCity, plantCountry, errorText;
+
+  VinDecode({
+    this.modelYear = '', this.make = '', this.model = '', this.trim = '',
+    this.bodyClass = '', this.vehicleType = '', this.engine = '', this.cylinders = '',
+    this.displacementL = '', this.fuelType = '', this.driveType = '', this.transmission = '',
+    this.doors = '', this.manufacturer = '', this.plantCity = '', this.plantCountry = '',
+    this.errorText = '',
+  });
+
+  String get title => [modelYear, make, model, trim].where((s) => s.isNotEmpty).join(' ');
+
+  factory VinDecode.fromJson(Map<String, dynamic> j) => VinDecode(
+        modelYear: j['model_year'] ?? '', make: j['make'] ?? '', model: j['model'] ?? '',
+        trim: j['trim'] ?? '', bodyClass: j['body_class'] ?? '', vehicleType: j['vehicle_type'] ?? '',
+        engine: j['engine'] ?? '', cylinders: j['cylinders'] ?? '', displacementL: j['displacement_l'] ?? '',
+        fuelType: j['fuel_type'] ?? '', driveType: j['drive_type'] ?? '', transmission: j['transmission'] ?? '',
+        doors: j['doors'] ?? '', manufacturer: j['manufacturer'] ?? '', plantCity: j['plant_city'] ?? '',
+        plantCountry: j['plant_country'] ?? '', errorText: j['error_text'] ?? '',
+      );
+}
+
+class VinRecall {
+  final String campaign, component, summary, consequence, remedy, reportDate;
+  VinRecall({this.campaign = '', this.component = '', this.summary = '', this.consequence = '', this.remedy = '', this.reportDate = ''});
+  factory VinRecall.fromJson(Map<String, dynamic> j) => VinRecall(
+        campaign: j['campaign'] ?? '', component: j['component'] ?? '', summary: j['summary'] ?? '',
+        consequence: j['consequence'] ?? '', remedy: j['remedy'] ?? '', reportDate: j['report_date'] ?? '',
+      );
+}
+
+class VinComplaint {
+  final int odiNumber, injuries, deaths;
+  final String components, summary, filedDate;
+  final bool crash, fire;
+  VinComplaint({this.odiNumber = 0, this.components = '', this.summary = '', this.crash = false, this.fire = false, this.injuries = 0, this.deaths = 0, this.filedDate = ''});
+  factory VinComplaint.fromJson(Map<String, dynamic> j) => VinComplaint(
+        odiNumber: j['odi_number'] ?? 0, components: j['components'] ?? '', summary: j['summary'] ?? '',
+        crash: j['crash'] ?? false, fire: j['fire'] ?? false, injuries: j['injuries'] ?? 0,
+        deaths: j['deaths'] ?? 0, filedDate: j['filed_date'] ?? '',
+      );
+}
+
+class VinAuction {
+  final String provider;
+  final List<VinAuctionRecord> records;
+  VinAuction({this.provider = '', this.records = const []});
+  factory VinAuction.fromJson(Map<String, dynamic> j) => VinAuction(
+        provider: j['provider'] ?? '',
+        records: (j['records'] as List? ?? []).map((e) => VinAuctionRecord.fromJson(e)).toList(),
+      );
+}
+
+class VinAuctionRecord {
+  final String date, source, lotNumber, damage, odometer, titleType, salePrice;
+  final List<String> photoUrls;
+  VinAuctionRecord({this.date = '', this.source = '', this.lotNumber = '', this.damage = '', this.odometer = '', this.titleType = '', this.salePrice = '', this.photoUrls = const []});
+  factory VinAuctionRecord.fromJson(Map<String, dynamic> j) => VinAuctionRecord(
+        date: j['date'] ?? '', source: j['source'] ?? '', lotNumber: j['lot_number'] ?? '',
+        damage: j['damage'] ?? '', odometer: j['odometer'] ?? '', titleType: j['title_type'] ?? '',
+        salePrice: j['sale_price'] ?? '', photoUrls: (j['photo_urls'] as List? ?? []).map((e) => e.toString()).toList(),
+      );
+}

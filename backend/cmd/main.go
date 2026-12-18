@@ -50,6 +50,8 @@ func main() {
 	api.HandleFunc("/cars/{id:[0-9]+}/receipts/scan", handlers.ScanReceipt).Methods("POST")
 	api.HandleFunc("/receipts/{id:[0-9]+}/image", handlers.GetReceiptImage).Methods("GET")
 
+	api.HandleFunc("/vin/{vin}/history", handlers.GetVinHistory).Methods("GET")
+
 	api.HandleFunc("/other-expenses", handlers.ListOtherExpenses).Methods("GET")
 	api.HandleFunc("/other-expenses", handlers.CreateOtherExpense).Methods("POST")
 	api.HandleFunc("/other-expenses/{id:[0-9]+}", handlers.UpdateOtherExpense).Methods("PUT")

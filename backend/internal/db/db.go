@@ -95,6 +95,12 @@ func migrate() {
 
 	ALTER TABLE expenses ADD COLUMN IF NOT EXISTS receipt_id BIGINT REFERENCES receipts(id) ON DELETE SET NULL;
 
+	CREATE TABLE IF NOT EXISTS vin_history_cache (
+		vin TEXT PRIMARY KEY,
+		data JSONB NOT NULL,
+		fetched_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+	);
+
 	CREATE TABLE IF NOT EXISTS other_expenses (
 		id BIGSERIAL PRIMARY KEY,
 		category TEXT NOT NULL,
